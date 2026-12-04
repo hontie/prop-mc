@@ -94,7 +94,7 @@ All account parameters can be overridden from the command line (`--account`, `--
 
 - **[clockbars](https://github.com/hontie/clockbars)**: nine activity and flow bar kinds in Polars, verified identical across batch, live, and chunked execution.
 - **[tradesigns](https://github.com/hontie/tradesigns)**: trade classification rules scored against CME aggressor flags on 34.4 million prints.
-- **[auditbacktest](https://github.com/hontie/backtest-audit)**: ten-check leakage, overfitting, decay, and cost-stress auditor for trading backtests.
+- **[auditbacktest](https://github.com/hontie/auditbacktest)**: ten-check leakage, overfitting, decay, and cost-stress auditor for trading backtests.
 
 ## License
 
