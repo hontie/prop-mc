@@ -19,6 +19,8 @@ In an unconstrained account, doubling contract size doubles both expected return
 
 When contract size is too small, daily noise barely moves toward $G$, and the account stalls or times out while paying monthly or reset fees. When contract size is too large, two or three routine losing sessions hit $-D$ before drift accumulates, pushing ruin probability sharply higher. Between those two regimes sits a finite net-EV peak that depends on the full distribution of daily PnL (skewness, fat left tails, and multi-day losing streaks), not only its first two moments.
 
+![Net EV sizing frontier](sizing_frontier.png)
+
 ## 2. Two-stage accounting
 
 Passing an evaluation pays nothing; in many programs it triggers an activation fee $A$. Real cash flows arrive only after surviving Stage 1 (evaluation) and completing one or more Stage 2 funded payout cycles of target $P$ at trader split $s \in (0, 1]$.
@@ -47,7 +49,7 @@ Daily trading PnL is rarely i.i.d.: volatility regimes cluster, and multi-day dr
 ## 5. Limitations
 
 - Daily-bar simulation models end-of-day trailing floors and daily loss limits, not intrabar unrealized peak-to-valley breaches (live intraday-trailing programs are stricter than EOD-trailing ones).
-- Funded payout cycles assume independent daily PnL draws from the historical distribution; regime decay or live execution drift should be audited separately with `backtest-audit`.
+- Funded payout cycles assume independent daily PnL draws from the historical distribution; regime decay or live execution drift should be audited separately with `auditbacktest`.
 
 ## References
 

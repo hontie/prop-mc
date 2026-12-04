@@ -13,6 +13,27 @@ A positive-Sharpe trading strategy can still have negative expected value inside
 
 The modeling details and sizing math are in [docs/paper.md](docs/paper.md).
 
+## Why Sharpe does not pick contract size
+
+On a seeded positive-expectancy stream (`mean +$65/day`, `std $320/day`, 5,000 paths with 5-day block bootstrap) inside a standard `$50K` EOD-trailing account (`$3K` target, `$2K` trailing DD, `$1.2K` DLL, `50%` consistency cap, `$150` eval fee):
+
+| Scale | Pass rate | Ruin rate | Median days | Joint payout | Net EV |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| `0.25x` | 13.0% | 1.2% | 213d | 1.7% | `-$98.70` |
+| `0.50x` | 60.8% | 21.1% | 141d | 36.4% | `$1,761.06` |
+| `0.75x` | 62.2% | 36.8% | 84d | 38.1% | `$1,898.76` |
+| `1.00x` | 55.8% | 44.1% | 53d | 30.7% | `$1,371.72` |
+| `1.50x` | 48.6% | 51.4% | 26d | 24.4% | `$967.80` |
+| `2.00x` | 46.5% | 53.5% | 16d | 22.2% | `$848.46` |
+
+![Net EV sizing frontier](docs/sizing_frontier.png)
+
+Doubling size from `1.0x` to `2.0x` cuts median days to pass from 53 to 16 while cutting net EV by 38 percent. Cutting size too far (`0.25x`) eliminates ruin (`1.2%`) but stalls out below the profit target (`-$98.70` net EV).
+
+![100 simulated prop evaluation paths](docs/equity_fan.png)
+
+Both figures are regenerated from the same seed by `uv run python examples/make_figures.py`.
+
 ## Install
 
 ```bash
@@ -32,7 +53,7 @@ uv run pytest -q --cov=prop_mc
 
 ```python
 import numpy as np
-from prop_mc import PropRules, optimize_scale, preset_50k_eod, simulate_eval
+from prop_mc import optimize_scale, preset_50k_eod, simulate_eval
 
 rng = np.random.default_rng(7)
 daily_pnl = rng.normal(65.0, 320.0, size=500)  # daily USD PnL from your backtest
@@ -42,10 +63,8 @@ res = simulate_eval(daily_pnl, rules, n_trials=5_000, block_size=5, seed=7)
 print(res.to_markdown())
 
 # Find the contract-size multiplier that maximizes net EV after reset fees
-frontier = optimize_scale(daily_pnl, rules, scales=(0.5, 1.0, 1.5, 2.0, 3.0), n_trials=5_000)
+frontier = optimize_scale(daily_pnl, rules, scales=(0.5, 0.75, 1.0, 1.5, 2.0), n_trials=5_000)
 ```
-
-Run `python examples/quickstart.py` to print the sizing frontier table.
 
 ## Command line
 
@@ -75,7 +94,7 @@ All account parameters can be overridden from the command line (`--account`, `--
 
 - **[clockbars](https://github.com/hontie/clockbars)**: nine activity and flow bar kinds in Polars, verified identical across batch, live, and chunked execution.
 - **[tradesigns](https://github.com/hontie/tradesigns)**: trade classification rules scored against CME aggressor flags on 34.4 million prints.
-- **[backtest-audit](https://github.com/hontie/backtest-audit)**: nine-check leakage, overfitting, decay, and cost-stress auditor for trading backtests.
+- **[auditbacktest](https://github.com/hontie/backtest-audit)**: ten-check leakage, overfitting, decay, and cost-stress auditor for trading backtests.
 
 ## License
 

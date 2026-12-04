@@ -45,6 +45,7 @@ Changelog = "https://github.com/hontie/prop-mc/blob/main/CHANGELOG.md"
 
 [dependency-groups]
 dev = [
+  "matplotlib>=3.8",
   "mypy>=1.11",
   "pytest>=8.0",
   "pytest-cov>=5.0",
