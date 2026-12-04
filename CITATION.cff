@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use prop-mc in your research, please cite it."
+type: software
+title: prop-mc
+authors:
+  - alias: hontie
+version: 1.0.0
+date-released: "2026-12-03"
+license: MIT
+repository-code: "https://github.com/hontie/prop-mc"
+abstract: >-
+  Vectorized Monte Carlo simulator for futures prop-firm evaluation pass
+  rates, EOD and static trailing-drawdown ruin, daily loss limits, consistency
+  caps, funded payout survival, and net expected value after fees.
+keywords:
+  - quantitative-finance
+  - prop-trading
+  - monte-carlo
+  - drawdown
+  - risk-management
+  - futures
+related-identifiers:
+  - type: url
+    value: "https://github.com/hontie/prop-mc/blob/main/docs/paper.md"
+    description: Accompanying paper
