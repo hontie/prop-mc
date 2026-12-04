@@ -1,7 +1,7 @@
 # prop-mc
 
 [![CI](https://github.com/hontie/prop-mc/actions/workflows/ci.yml/badge.svg)](https://github.com/hontie/prop-mc/actions/workflows/ci.yml)
-[![PyPI](https://img.shields.io/pypi/v/prop-mc)](https://pypi.org/project/prop-mc/)
+[![PyPI](https://img.shields.io/pypi/v/prop-mc.svg)](https://pypi.org/project/prop-mc/)
 [![Coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)](https://github.com/hontie/prop-mc/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/python-3.11%2B-blue)](https://pypi.org/project/prop-mc/)
 [![Typing](https://img.shields.io/badge/typing-mypy_strict-blue)](https://github.com/hontie/prop-mc/actions/workflows/ci.yml)
